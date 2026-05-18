@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursos — Universidad Fidélitas</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --java:   #5046e4;
+    --java-l: #ece9ff;
+    --java-m: #a09af0;
+    --so:     #0c9b6e;
+    --so-l:   #d6f5eb;
+    --so-m:   #6ddbb8;
+    --py:     #d97706;
+    --py-l:   #fef3c7;
+    --py-m:   #fbbf24;
+    --net:    #dc2626;
+    --net-l:  #fee2e2;
+    --net-m:  #f87171;
+    --bg:     #fafaf8;
+    --text:   #1a1a18;
+    --muted:  #6b6b68;
+    --card:   #ffffff;
+    --border: #e8e8e4;
+    --radius: 16px;
+    --shadow: 0 2px 16px rgba(0,0,0,.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f0e2e 0%, #1e1b4b 50%, #0f2027 100%);
+    padding: 56px 40px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(80,70,228,.25) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(12,155,110,.15) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .hero h1 em { color: #a09af0; font-style: italic; }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 32px;
+    max-width: 520px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-stat strong {
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1;
+  }
+  .hero-stat span {
+    font-size: 12px;
+    color: rgba(255,255,255,.4);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .hero-divider { width: 1px; background: rgba(255,255,255,.12); margin: 0 4px; }
+
+  /* ── NAV TABS ── */
+  .nav-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 16px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--text); border-bottom-color: currentColor; }
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nav-btn[data-tab="java"].active  { color: var(--java); }
+  .nav-btn[data-tab="so"].active    { color: var(--so); }
+  .nav-btn[data-tab="py"].active    { color: var(--py); }
+  .nav-btn[data-tab="net"].active   { color: var(--net); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── OVERVIEW GRID ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .ov-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ov-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .ov-card[data-c="java"]::before { background: var(--java); }
+  .ov-card[data-c="so"]::before   { background: var(--so); }
+  .ov-card[data-c="py"]::before   { background: var(--py); }
+  .ov-card[data-c="net"]::before  { background: var(--net); }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .ov-code {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ov-card[data-c="java"] .ov-code { color: var(--java); }
+  .ov-card[data-c="so"]   .ov-code { color: var(--so); }
+  .ov-card[data-c="py"]   .ov-code { color: var(--py); }
+  .ov-card[data-c="net"]  .ov-code { color: var(--net); }
+  .ov-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  .ov-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .ov-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .ov-bar {
+    height: 5px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .ov-fill {
+    height: 100%;
+    border-radius: 99px;
+    width: 0%;
+    transition: width .8s cubic-bezier(.4,0,.2,1);
+  }
+  .ov-card[data-c="java"] .ov-fill { background: var(--java); }
+  .ov-card[data-c="so"]   .ov-fill { background: var(--so); }
+  .ov-card[data-c="py"]   .ov-fill { background: var(--py); }
+  .ov-card[data-c="net"]  .ov-fill { background: var(--net); }
+
+  /* ── COURSE DETAIL ── */
+  .course-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .course-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .course-header-text { flex: 1; min-width: 200px; }
+  .course-code {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .course-header-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .course-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 560px;
+  }
+  .course-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+  .meta-chip {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 12px;
+    text-align: center;
+  }
+  .meta-chip strong { display: block; font-size: 18px; font-weight: 600; line-height: 1; }
+
+  /* ── EVAL SECTION ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .eval-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .eval-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    position: relative;
+  }
+  .eval-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .eval-pct {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .eval-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .eval-name { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  /* ── WEEKS ── */
+  .weeks-grid { display: flex; flex-direction: column; gap: 12px; }
+  .week-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .week-card:hover { box-shadow: var(--shadow); }
+  .week-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s;
+  }
+  .week-head.expanded { border-bottom-color: var(--border); }
+  .week-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .week-title { flex: 1; }
+  .week-title strong { font-size: 14px; font-weight: 600; display: block; margin-bottom: 3px; }
+  .week-title span { font-size: 12px; color: var(--muted); }
+  .week-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .tag-entrega { background: #ede9fe; color: #5b21b6; }
+  .tag-examen  { background: #fee2e2; color: #991b1b; }
+  .tag-lab     { background: #fef3c7; color: #92400e; }
+  .tag-proyecto{ background: #d1fae5; color: #064e3b; }
+  .tag-practica{ background: #f1f5f9; color: #475569; }
+  .tag-caso    { background: #fce7f3; color: #9d174d; }
+  .week-chevron {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .week-chevron.open { transform: rotate(180deg); }
+  .week-body { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s; }
+  .week-body.open { max-height: 9999px; padding: 16px 20px 20px; }
+
+  .delivery-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .delivery-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .15s;
+    position: relative;
+  }
+  .delivery-item:hover { background: #f2f2ee; }
+  .delivery-item.checked { background: #f0fdf4; border-color: #bbf7d0; }
+  .delivery-cb {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+    background: #fff;
+  }
+  .delivery-item.checked .delivery-cb {
+    background: #16a34a;
+    border-color: #16a34a;
+  }
+  .check-icon { display: none; color: #fff; font-size: 13px; font-weight: 700; }
+  .delivery-item.checked .check-icon { display: block; }
+  .delivery-text { flex: 1; }
+  .delivery-name {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    transition: color .2s;
+  }
+  .delivery-item.checked .delivery-name { color: var(--muted); text-decoration: line-through; }
+  .delivery-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .delivery-pct {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  /* ── PROGRESS SUMMARY ── */
+  .progress-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .ps-label { font-size: 13px; color: var(--muted); }
+  .ps-val { font-size: 20px; font-weight: 600; }
+  .ps-bar-wrap { flex: 1; min-width: 120px; }
+  .ps-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .ps-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--java), var(--so)); transition: width .5s; }
+  .ps-pct { font-size: 13px; font-weight: 600; min-width: 36px; text-align: right; }
+
+  /* ── SYNC BAR ── */
+  .backup-bar {
+    background: #1e1b4b;
+    padding: 10px 40px;
+  }
+  .backup-bar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .backup-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+    flex: 1;
+    min-width: 160px;
+  }
+  .backup-label strong { color: rgba(255,255,255,.8); font-weight: 600; }
+  .sync-indicator {
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sync-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background .3s;
+  }
+  .sync-dot.idle    { background: #6ddbb8; }
+  .sync-dot.syncing { background: #fbbf24; animation: pulse 1s infinite; }
+  .sync-dot.error   { background: #f87171; }
+  .sync-dot.nokey   { background: #6b6b68; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .sync-text { color: rgba(255,255,255,.7); }
+  .btn-backup {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn-export {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+  }
+  .btn-export:hover { background: rgba(255,255,255,.2); }
+  .btn-import {
+    background: #5046e4;
+    color: #fff;
+  }
+  .btn-import:hover { background: #6259f0; }
+  .btn-user {
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.6);
+    border: 1px solid rgba(255,255,255,.15);
+  }
+  .btn-user:hover { background: rgba(255,255,255,.15); color: #fff; }
+  .backup-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #1a1a18;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all .25s;
+    pointer-events: none;
+  }
+  .backup-toast.show { opacity: 1; transform: translateY(0); }
+  #import-file { display: none; }
+
+  /* ── USER MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 9000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 24px 64px rgba(0,0,0,.22);
+  }
+  .modal-box h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .modal-box p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .modal-box p code {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 13px;
+    color: var(--java);
+  }
+  .modal-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    margin-bottom: 6px;
+    transition: border-color .2s;
+    color: var(--text);
+  }
+  .modal-input:focus { border-color: var(--java); }
+  .modal-input.invalid { border-color: var(--net); }
+  .modal-error {
+    font-size: 12px;
+    color: var(--net);
+    margin-bottom: 16px;
+    min-height: 18px;
+  }
+  .modal-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--java);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .modal-btn:hover { background: #6259f0; }
+  .modal-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+  .modal-hint {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 14px;
+  }
+
+  /* ── LOADING OVERLAY ── */
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(250,250,248,.85);
+    z-index: 8000;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .loading-overlay.open { display: flex; }
+  .loading-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--border);
+    border-top-color: var(--java);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 14px; color: var(--muted); font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 36px 20px 32px; }
+    .backup-bar { padding: 10px 20px; }
+    .main { padding: 24px 16px 60px; }
+    .course-header { flex-direction: column; }
+    .week-tags { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Universidad Fidélitas · II Cuatrimestre</div>
+    <h1>Mis cursos<br><em>& entregas</em></h1>
+    <p>Seguimiento de los 4 cursos del cuatrimestre. Marca tus entregas completadas y lleva el control semana a semana.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>4</strong><span>Cursos</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><strong>15</strong><span>Semanas</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><strong id="hero-total">0</strong><span>Entregables</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><strong id="hero-done">0</strong><span>Completados</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SYNC BAR ══ -->
+<div class="backup-bar">
+  <div class="backup-bar-inner">
+    <div class="backup-label">
+      ☁ Progreso guardado en la nube &mdash; accedé desde cualquier dispositivo
+      con tu clave: <strong id="user-key-display">–</strong>
+    </div>
+    <div class="sync-indicator">
+      <div class="sync-dot nokey" id="sync-dot"></div>
+      <span class="sync-text" id="sync-text">Sin usuario</span>
+    </div>
+    <button class="btn-backup btn-user" onclick="openUserModal()">👤 Usuario</button>
+    <button class="btn-backup btn-export" onclick="exportBackup()">⬇ Exportar</button>
+    <button class="btn-backup btn-import" onclick="document.getElementById('import-file').click()">⬆ Importar</button>
+    <input type="file" id="import-file" accept=".json" onchange="importBackup(event)">
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-tab="all" onclick="switchTab('all',this)">
+      <span class="nav-dot" style="background:#6b6b68"></span>Vista general
+    </button>
+    <button class="nav-btn" data-tab="java" onclick="switchTab('java',this)">
+      <span class="nav-dot" style="background:var(--java)"></span>SC-202 Java
+    </button>
+    <button class="nav-btn" data-tab="so" onclick="switchTab('so',this)">
+      <span class="nav-dot" style="background:var(--so)"></span>CY-201 SO
+    </button>
+    <button class="nav-btn" data-tab="py" onclick="switchTab('py',this)">
+      <span class="nav-dot" style="background:var(--py)"></span>CY-202 Python
+    </button>
+    <button class="nav-btn" data-tab="net" onclick="switchTab('net',this)">
+      <span class="nav-dot" style="background:var(--net)"></span>SC-204 Redes
+    </button>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- ── ALL ── -->
+  <div class="section active" id="section-all">
+
+    <div class="progress-summary">
+      <div class="ps-label">Progreso global</div>
+      <div class="ps-bar-wrap"><div class="ps-bar"><div class="ps-fill" id="global-bar" style="width:0%"></div></div></div>
+      <div class="ps-pct"><span id="global-pct">0</span>%</div>
+      <div class="ps-val"><span id="global-done">0</span> <span style="font-size:13px;font-weight:400;color:var(--muted)">/ <span id="global-total">0</span> tareas</span></div>
+    </div>
+
+    <div class="overview-grid">
+      <div class="ov-card" data-c="java" onclick="switchTab('java', document.querySelector('[data-tab=java]'))">
+        <div class="ov-code">SC-202</div>
+        <div class="ov-name">Introducción a la Programación</div>
+        <div class="ov-pills">
+          <span class="pill">Java</span><span class="pill">POO</span><span class="pill">4 créditos</span>
+        </div>
+        <div class="ov-progress-label">
+          <span>Progreso</span><span id="pct-java">0%</span>
+        </div>
+        <div class="ov-bar"><div class="ov-fill" id="fill-java"></div></div>
+      </div>
+      <div class="ov-card" data-c="so" onclick="switchTab('so', document.querySelector('[data-tab=so]'))">
+        <div class="ov-code">CY-201</div>
+        <div class="ov-name">Sistemas Operativos Básicos</div>
+        <div class="ov-pills">
+          <span class="pill">Linux</span><span class="pill">CLI</span><span class="pill">4 créditos</span>
+        </div>
+        <div class="ov-progress-label">
+          <span>Progreso</span><span id="pct-so">0%</span>
+        </div>
+        <div class="ov-bar"><div class="ov-fill" id="fill-so"></div></div>
+      </div>
+      <div class="ov-card" data-c="py" onclick="switchTab('py', document.querySelector('[data-tab=py]'))">
+        <div class="ov-code">CY-202</div>
+        <div class="ov-name">Programación Intermedia</div>
+        <div class="ov-pills">
+          <span class="pill">Python</span><span class="pill">POO</span><span class="pill">4 créditos</span>
+        </div>
+        <div class="ov-progress-label">
+          <span>Progreso</span><span id="pct-py">0%</span>
+        </div>
+        <div class="ov-bar"><div class="ov-fill" id="fill-py"></div></div>
+      </div>
+      <div class="ov-card" data-c="net" onclick="switchTab('net', document.querySelector('[data-tab=net]'))">
+        <div class="ov-code">SC-204</div>
+        <div class="ov-name">Principios de Redes y Comunicaciones</div>
+        <div class="ov-pills">
+          <span class="pill">Cisco</span><span class="pill">CCNA</span><span class="pill">4 créditos</span>
+        </div>
+        <div class="ov-progress-label">
+          <span>Progreso</span><span id="pct-net">0%</span>
+        </div>
+        <div class="ov-bar"><div class="ov-fill" id="fill-net"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SC-202 JAVA ══════════ -->
+  <div class="section" id="section-java">
+    <div class="course-header">
+      <div class="course-icon" style="background:var(--java-l)">☕</div>
+      <div class="course-header-text">
+        <div class="course-code" style="color:var(--java)">SC-202</div>
+        <h2>Introducción a la Programación</h2>
+        <p class="course-desc">Desarrollo de aplicaciones de software base con el paradigma Orientado a Objetos en Java. Se estudian variables, estructuras de decisión, repetición, clases, arreglos y proyectos reales.</p>
+      </div>
+      <div class="course-meta">
+        <div class="meta-chip"><strong>4</strong>Créditos</div>
+        <div class="meta-chip"><strong>15</strong>Semanas</div>
+        <div class="meta-chip"><strong>100%</strong>Evaluación</div>
+      </div>
+    </div>
+
+    <div class="section-label">Distribución de la nota</div>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--java)">10%</div>
+          <span class="eval-type" style="background:var(--java-l);color:var(--java)">prácticas</span>
+        </div>
+        <div class="eval-name">Ejercicios prácticos<br><small>(2 × 5% c/u)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--java)">10%</div>
+          <span class="eval-type" style="background:var(--java-l);color:var(--java)">examen</span>
+        </div>
+        <div class="eval-name">Integración de Conocimientos Colegiada<br><small>(2 × 5% c/u)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--java)">15%</div>
+          <span class="eval-type" style="background:var(--java-l);color:var(--java)">caso</span>
+        </div>
+        <div class="eval-name">Caso programado #1</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--java)">25%</div>
+          <span class="eval-type" style="background:var(--java-l);color:var(--java)">caso</span>
+        </div>
+        <div class="eval-name">Caso programado #2</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--java)">40%</div>
+          <span class="eval-type" style="background:#d1fae5;color:#064e3b">proyecto</span>
+        </div>
+        <div class="eval-name">Proyecto final (avances + defensa)</div>
+      </div>
+    </div>
+
+    <div class="section-label">Cronograma de entregas</div>
+    <div class="weeks-grid" id="weeks-java"></div>
+  </div>
+
+  <!-- ══════════ CY-201 SO ══════════ -->
+  <div class="section" id="section-so">
+    <div class="course-header">
+      <div class="course-icon" style="background:var(--so-l)">🐧</div>
+      <div class="course-header-text">
+        <div class="course-code" style="color:var(--so)">CY-201</div>
+        <h2>Sistemas Operativos Básicos</h2>
+        <p class="course-desc">Administración y uso de sistemas operativos de código abierto. Línea de comandos, scripting Bash, hardware, gestión de paquetes, redes, seguridad y gestión de usuarios en Linux.</p>
+      </div>
+      <div class="course-meta">
+        <div class="meta-chip"><strong>4</strong>Créditos</div>
+        <div class="meta-chip"><strong>15</strong>Semanas</div>
+        <div class="meta-chip"><strong>70</strong>Mín. aprobación</div>
+      </div>
+    </div>
+
+    <div class="section-label">Distribución de la nota</div>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--so)">20%</div>
+          <span class="eval-type" style="background:var(--so-l);color:var(--so)">caso</span>
+        </div>
+        <div class="eval-name">Casos de Simulación<br><small>(2 × 10% c/u)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--so)">30%</div>
+          <span class="eval-type" style="background:var(--py-l);color:#92400e">laboratorio</span>
+        </div>
+        <div class="eval-name">6 Laboratorios<br><small>(5% c/u)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--so)">20%</div>
+          <span class="eval-type" style="background:var(--so-l);color:var(--so)">práctica</span>
+        </div>
+        <div class="eval-name">2 Casos prácticos<br><small>(10% c/u)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--so)">30%</div>
+          <span class="eval-type" style="background:#d1fae5;color:#064e3b">proyecto</span>
+        </div>
+        <div class="eval-name">Proyecto final de investigación</div>
+      </div>
+    </div>
+
+    <div class="section-label">Cronograma de entregas</div>
+    <div class="weeks-grid" id="weeks-so"></div>
+  </div>
+
+  <!-- ══════════ CY-202 PYTHON ══════════ -->
+  <div class="section" id="section-py">
+    <div class="course-header">
+      <div class="course-icon" style="background:var(--py-l)">🐍</div>
+      <div class="course-header-text">
+        <div class="course-code" style="color:var(--py)">CY-202</div>
+        <h2>Programación Intermedia</h2>
+        <p class="course-desc">Fundamentos intermedios de programación en Python: tipos de datos, bucles, listas, funciones, POO, módulos, excepciones y manejo de archivos. Usando la plataforma Netacad.</p>
+      </div>
+      <div class="course-meta">
+        <div class="meta-chip"><strong>4</strong>Créditos</div>
+        <div class="meta-chip"><strong>15</strong>Semanas</div>
+        <div class="meta-chip"><strong>Netacad</strong>Plataforma</div>
+      </div>
+    </div>
+
+    <div class="section-label">Distribución de la nota</div>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--py)">20%</div>
+          <span class="eval-type" style="background:var(--py-l);color:#92400e">examen</span>
+        </div>
+        <div class="eval-name">Prueba Parcial I<br><small>(Laboratorio — sem 7)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--py)">20%</div>
+          <span class="eval-type" style="background:var(--py-l);color:#92400e">examen</span>
+        </div>
+        <div class="eval-name">Prueba Parcial II<br><small>(Laboratorio — sem 14)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--py)">30%</div>
+          <span class="eval-type" style="background:#d1fae5;color:#064e3b">netacad</span>
+        </div>
+        <div class="eval-name">Curso Fase I<br><small>(Netacad)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--py)">30%</div>
+          <span class="eval-type" style="background:#d1fae5;color:#064e3b">netacad</span>
+        </div>
+        <div class="eval-name">Curso Fase II<br><small>(Netacad — cierre)</small></div>
+      </div>
+    </div>
+
+    <div class="section-label">Cronograma de entregas</div>
+    <div class="weeks-grid" id="weeks-py"></div>
+  </div>
+
+  <!-- ══════════ SC-204 REDES ══════════ -->
+  <div class="section" id="section-net">
+    <div class="course-header">
+      <div class="course-icon" style="background:var(--net-l)">🌐</div>
+      <div class="course-header-text">
+        <div class="course-code" style="color:var(--net)">SC-204</div>
+        <h2>Principios de Redes y Comunicaciones</h2>
+        <p class="course-desc">Alineado a la Academia Cisco (CCNA módulo 1). Cubre modelos OSI/TCP-IP, IPv4/IPv6, subnetting, Ethernet, routing, seguridad y construcción de pequeñas redes con Packet Tracer.</p>
+      </div>
+      <div class="course-meta">
+        <div class="meta-chip"><strong>4</strong>Créditos</div>
+        <div class="meta-chip"><strong>15</strong>Semanas</div>
+        <div class="meta-chip"><strong>Cisco</strong>Academia</div>
+      </div>
+    </div>
+
+    <div class="section-label">Distribución de la nota</div>
+    <div class="eval-grid">
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--net)">15%</div>
+          <span class="eval-type" style="background:var(--net-l);color:var(--net)">caso</span>
+        </div>
+        <div class="eval-name">Caso de estudio práctico #1<br><small>(sem 7)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--net)">10%</div>
+          <span class="eval-type" style="background:var(--net-l);color:var(--net)">certificado</span>
+        </div>
+        <div class="eval-name">Certificado Netacad<br><small>(módulos + prueba + final)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--net)">50%</div>
+          <span class="eval-type" style="background:#d1fae5;color:#064e3b">proyecto</span>
+        </div>
+        <div class="eval-name">Proyecto (15% avance 1 + 35% avance 2)</div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--net)">15%</div>
+          <span class="eval-type" style="background:var(--net-l);color:var(--net)">caso</span>
+        </div>
+        <div class="eval-name">Troubleshooting #2<br><small>(sem 13)</small></div>
+      </div>
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div class="eval-pct" style="color:var(--net)">10%</div>
+          <span class="eval-type" style="background:#ede9fe;color:#5b21b6">expo</span>
+        </div>
+        <div class="eval-name">Exposición del proyecto<br><small>(sem 14–15)</small></div>
+      </div>
+    </div>
+
+    <div class="section-label">Cronograma de entregas</div>
+    <div class="weeks-grid" id="weeks-net"></div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  Universidad Fidélitas · Bachillerato en Ingeniería en Sistemas · II Cuatrimestre
+</div>
+
+<!-- ══ LOADING OVERLAY ══ -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Cargando progreso desde la nube…</div>
+</div>
+
+<!-- ══ USER MODAL ══ -->
+<div class="modal-overlay" id="user-modal">
+  <div class="modal-box">
+    <h2>Tu clave de acceso</h2>
+    <p>
+      Elegí una clave corta y fácil de recordar (tu nombre, carné, apodo, etc.).
+      Usá <strong>la misma clave</strong> en todos tus dispositivos para ver el mismo progreso.<br><br>
+      Ejemplo: <code>smathieu</code>, <code>estudiante2025</code>, <code>fide-cr</code>
+    </p>
+    <input
+      type="text"
+      id="user-key-input"
+      class="modal-input"
+      placeholder="tu-clave-aqui"
+      maxlength="60"
+      autocomplete="off"
+      spellcheck="false"
+      onkeydown="if(event.key==='Enter') confirmUserKey()"
+      oninput="this.classList.remove('invalid'); document.getElementById('modal-error').textContent=''"
+    >
+    <div class="modal-error" id="modal-error"></div>
+    <button class="modal-btn" id="modal-confirm-btn" onclick="confirmUserKey()">
+      Guardar y sincronizar
+    </button>
+    <div class="modal-hint" id="modal-cancel-hint" style="display:none">
+      <a href="#" onclick="closeUserModal(); return false;" style="color:var(--muted)">Cancelar</a>
+    </div>
+  </div>
+</div>
+
+<!-- Supabase SDK via CDN (UMD build, no build step needed) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  CONFIGURACIÓN SUPABASE — pegá tus valores aquí
+//  Settings → API en el dashboard de tu proyecto Supabase
+// ════════════════════════════════════════════════════════════
+const SUPABASE_URL      = 'https://TU_PROJECT_REF.supabase.co';    // <-- cambiá esto
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.TU_ANON_KEY'; // <-- cambiá esto
+// ════════════════════════════════════════════════════════════
+
+const _db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// user_key se guarda en localStorage solo como comodidad en este dispositivo.
+// El progreso real vive en Supabase, no en localStorage.
+let USER_KEY = localStorage.getItem('fidelitas_user_key') || '';
+let state    = {};
+let _saveTimer = null;
+
+// ── Constantes de cursos ──────────────────────────────────
+const COURSES = {
+  java: { color: '#5046e4', light: '#ece9ff' },
+  so:   { color: '#0c9b6e', light: '#d6f5eb' },
+  py:   { color: '#d97706', light: '#fef3c7' },
+  net:  { color: '#dc2626', light: '#fee2e2' },
+};
+
+const DATA = {
+  java: [
+    { w:1, title:'Semana 1 — Intro Java', topics:'Reseña histórica, variables, tipos de datos, operadores, clase String', items:[
+      {n:'Lectura del programa y dinámica del curso', type:'practica'},
+      {n:'Definir grupo y tema del proyecto final', type:'proyecto'},
+    ]},
+    { w:2, title:'Semana 2 — Estructuras de decisión', topics:'IF, SWITCH/CASE, tablas de verdad', items:[
+      {n:'Ejercicios de IF y SWITCH/CASE en clase', type:'practica'},
+    ]},
+    { w:3, title:'Semana 3 — Estructuras de repetición', topics:'WHILE, DO/WHILE, FOR', items:[
+      {n:'Ejercicio Práctico #1 — Selección y repetición', type:'entrega', pct:'5%'},
+    ]},
+    { w:4, title:'Semana 4 — POO (parte 1)', topics:'¿Qué es POO? Ventajas, requerimiento orientado a objetos', items:[
+      {n:'Práctica de análisis de requerimiento POO', type:'practica'},
+    ]},
+    { w:5, title:'Semana 5 — POO (parte 2)', topics:'Clases, instancias, métodos, atributos, parámetros, modificadores', items:[
+      {n:'Ejercicios de clases y objetos en Java', type:'practica'},
+    ]},
+    { w:6, title:'Semana 6 — POO (parte 3) + Colegiada #1', topics:'Constructores, encapsuladores, clases estáticas, enumeraciones', items:[
+      {n:'Ejercicios constructores y encapsuladores', type:'practica'},
+      {n:'Integración de Conocimientos Colegiada #1', type:'examen', pct:'5%'},
+    ]},
+    { w:7, title:'Semana 7 — Caso Programado #1', topics:'Evaluación integradora de semanas 1–6', items:[
+      {n:'Caso Programado #1 (semanas 1–6)', type:'caso', pct:'15%'},
+    ]},
+    { w:8, title:'Semana 8 — Arreglos + 1er avance proyecto', topics:'Arreglos unidimensionales y multidimensionales', items:[
+      {n:'Ejercicios de arreglos unidimensionales', type:'practica'},
+      {n:'1er Avance del Proyecto Final', type:'proyecto'},
+    ]},
+    { w:9, title:'Semana 9 — Arreglos de objetos', topics:'Estructuras matriciales para almacenar objetos dentro de POO', items:[
+      {n:'Ejercicio Práctico #2 — POO avanzado', type:'entrega', pct:'5%'},
+    ]},
+    { w:10, title:'Semana 10 — Ejercicio integrador', topics:'Caso real → análisis → implementación completa', items:[
+      {n:'Ejercicio integrador completo en clase', type:'practica'},
+    ]},
+    { w:11, title:'Semana 11 — Cierre técnico del proyecto', topics:'Revisión de estructuras, componentes y lógica del proyecto', items:[
+      {n:'2do Avance del Proyecto Final', type:'proyecto'},
+    ]},
+    { w:12, title:'Semana 12 — Práctica de integración', topics:'Repaso general para segunda evaluación colegiada', items:[
+      {n:'Integración de Conocimientos Colegiada #2', type:'examen', pct:'5%'},
+    ]},
+    { w:13, title:'Semana 13 — Caso Programado #2', topics:'Evaluación integradora de semanas 7–12', items:[
+      {n:'Caso Programado #2 (semanas 7–12)', type:'caso', pct:'25%'},
+    ]},
+    { w:14, title:'Semana 14 — Defensa del proyecto', topics:'Presentación y defensa ante el profesor', items:[
+      {n:'Entrega y exposición del Proyecto Final (parte 1)', type:'proyecto', pct:'20%'},
+    ]},
+    { w:15, title:'Semana 15 — Defensa del proyecto', topics:'Cierre de entregas y calificación final', items:[
+      {n:'Entrega y exposición del Proyecto Final (parte 2)', type:'proyecto', pct:'20%'},
+    ]},
+  ],
+
+  so: [
+    { w:1, title:'Semana 1 — Introducción a SO', topics:'Evolución histórica de los SO, tipos de SO, criterios para elegir', items:[
+      {n:'Presentación del curso y discusión en clase', type:'practica'},
+    ]},
+    { w:2, title:'Semana 2 — Código abierto', topics:'Apps open source, licenciamiento, CLI, virtualización, Cloud', items:[
+      {n:'Laboratorio #1 — Instalación y config. SO en VirtualBox', type:'lab', pct:'5%'},
+    ]},
+    { w:3, title:'Semana 3 — Línea de comandos (CLI)', topics:'Terminal, Bash Shell, variables PATH, export, alias, clobbing', items:[
+      {n:'Laboratorio #2 — CLI y variables Bash Shell', type:'lab', pct:'5%'},
+    ]},
+    { w:4, title:'Semana 4 — Gestión de archivos y directorios', topics:'man, info, cp, mv, rm, mkdir, ls, creación y eliminación', items:[
+      {n:'Laboratorio #3 — Gestión de archivos y directorios', type:'lab', pct:'5%'},
+    ]},
+    { w:5, title:'Semana 5 — Compresión y expresiones regulares', topics:'gzip, tar, zip, pipes, redirección, find, grep, regex básica', items:[
+      {n:'Laboratorio #4 — Compresión, pipes y expresiones regulares', type:'lab', pct:'5%'},
+    ]},
+    { w:6, title:'Semana 6 — Caso práctico #1', topics:'Evaluación práctica de semanas 1–5', items:[
+      {n:'Caso Práctico #1', type:'caso', pct:'10%'},
+    ]},
+    { w:7, title:'Semana 7 — Scripting', topics:'Script Shell, edición de scripts, scripting básico, avance proyecto', items:[
+      {n:'Entrega Avance #1 del Proyecto de Investigación', type:'entrega'},
+      {n:'Scripting básico — ejercicios en clase', type:'practica'},
+    ]},
+    { w:8, title:'Semana 8 — Hardware', topics:'Procesadores, buses, discos, video, gestión de dispositivos', items:[
+      {n:'Laboratorio #5 — Comprensión del hardware', type:'lab', pct:'5%'},
+    ]},
+    { w:9, title:'Semana 9 — Gestión de paquetes', topics:'Admin de paquetes, kernel, logs, DMESG, PS, top, free', items:[
+      {n:'Caso de Simulación #1', type:'caso', pct:'10%'},
+    ]},
+    { w:10, title:'Semana 10 — Configuración de red', topics:'Terminología de red, IPs, configuración de dispositivos, herramientas', items:[
+      {n:'Entrega Avance #2 del Proyecto de Investigación', type:'entrega'},
+    ]},
+    { w:11, title:'Semana 11 — Caso práctico #2', topics:'Evaluación práctica de semanas 7–10', items:[
+      {n:'Caso Práctico #2', type:'caso', pct:'10%'},
+    ]},
+    { w:12, title:'Semana 12 — Seguridad del sistema', topics:'Cuentas de usuario, root, sudo, who, w', items:[
+      {n:'Laboratorio #6 — Seguridad del sistema y del usuario', type:'lab', pct:'5%'},
+    ]},
+    { w:13, title:'Semana 13 — Gestión de usuarios', topics:'Crear/modificar/eliminar grupos y usuarios, /etc/login.defs', items:[
+      {n:'Caso de Simulación #2', type:'caso', pct:'10%'},
+    ]},
+    { w:14, title:'Semana 14 — Entrega proyecto', topics:'Entrega del proyecto de investigación completo en formato IEEE', items:[
+      {n:'Entrega Proyecto Final de Investigación (documento IEEE + VM)', type:'proyecto', pct:'15%'},
+    ]},
+    { w:15, title:'Semana 15 — Defensa proyecto', topics:'Defensa grupal del proyecto final', items:[
+      {n:'Defensa grupal del Proyecto Final', type:'proyecto', pct:'15%'},
+    ]},
+  ],
+
+  py: [
+    { w:1, title:'Semana 1 — Entorno Python', topics:'Instalación Python, intro a módulos, ingreso a Netacad', items:[
+      {n:'Lectura del programa y presentación de estudiantes', type:'practica'},
+      {n:'Instalar Python y acceder a Netacad', type:'practica'},
+    ]},
+    { w:2, title:'Semana 2 — Módulos 1-2-3 Netacad', topics:'Intro Python, tipos de datos, variables, entrada/salida, bucles, listas', items:[
+      {n:'Lectura y práctica de módulos 1, 2 y 3 en Netacad', type:'practica'},
+    ]},
+    { w:3, title:'Semana 3 — Módulo 4: Listas y funciones', topics:'Listas, funciones, tuplas, algoritmo de burbuja', items:[
+      {n:'Ejercicios de listas, funciones y tuplas en clase', type:'practica'},
+    ]},
+    { w:4, title:'Semana 4 — Módulo 4: Diccionarios', topics:'Diccionarios, tuplas avanzadas, procesamiento de datos', items:[
+      {n:'Ejercicios de diccionarios y procesamiento de datos', type:'practica'},
+    ]},
+    { w:5, title:'Semana 5 — Práctica previa Parcial I', topics:'Repaso general módulos 1-4 para la prueba', items:[
+      {n:'Práctica preparatoria Prueba Parcial I', type:'practica'},
+    ]},
+    { w:6, title:'Semana 6 — Módulo 5: Módulos y excepciones', topics:'Módulos Python, paquetes, manejo de excepciones', items:[
+      {n:'Ejercicios de módulos, paquetes y control de excepciones', type:'practica'},
+    ]},
+    { w:7, title:'Semana 7 — PRUEBA PARCIAL I', topics:'Evaluación laboratorio módulos 1–5', items:[
+      {n:'Prueba Parcial I (Laboratorio) — módulos 1 al 5', type:'examen', pct:'20%'},
+    ]},
+    { w:8, title:'Semana 8 — Módulo 5: Cadenas y listas', topics:'Métodos de cadenas, métodos de listas, excepciones avanzadas', items:[
+      {n:'Ejercicios de métodos de cadenas y listas', type:'practica'},
+    ]},
+    { w:9, title:'Semana 9 — Práctica general', topics:'Repaso y práctica integradora de todos los módulos vistos', items:[
+      {n:'Práctica general de integración', type:'practica'},
+    ]},
+    { w:10, title:'Semana 10 — Módulo 6: POO I-II-III', topics:'Conceptos básicos OOP, clases, objetos, propiedades, métodos', items:[
+      {n:'Ejercicios de POO en Python (parte 1)', type:'practica'},
+    ]},
+    { w:11, title:'Semana 11 — Módulo 6: POO IV + Archivos', topics:'Herencia, generadores, cierres, procesamiento de archivos reales', items:[
+      {n:'Ejercicios de POO avanzada y archivos en Python', type:'practica'},
+    ]},
+    { w:12, title:'Semana 12', topics:'Semana de práctica y nivelación', items:[
+      {n:'Práctica y repaso de módulo 6 completo', type:'practica'},
+    ]},
+    { w:13, title:'Semana 13 — Práctica prueba final', topics:'Preparación para la Prueba Parcial II', items:[
+      {n:'Práctica preparatoria Prueba Parcial II', type:'practica'},
+    ]},
+    { w:14, title:'Semana 14 — PRUEBA PARCIAL II + Fase I', topics:'Evaluación laboratorio final + entrega Fase I Netacad', items:[
+      {n:'Prueba Parcial II (Laboratorio) — módulo 6 completo', type:'examen', pct:'20%'},
+      {n:'Curso Fase I — avance Netacad', type:'entrega', pct:'30%'},
+    ]},
+    { w:15, title:'Semana 15 — Cierre de curso + Fase II', topics:'Cierre total del curso en Netacad', items:[
+      {n:'Curso Fase II — Netacad (cierre completo)', type:'entrega', pct:'30%'},
+    ]},
+  ],
+
+  net: [
+    { w:1, title:'Semana 1 — Redes hoy', topics:'Componentes de red, topologías, tipos de redes, seguridad, tendencias', items:[
+      {n:'Módulo 1 Netacad — Redes hoy (práctica + cuestionario)', type:'practica'},
+    ]},
+    { w:2, title:'Semana 2 — Switch y Cisco IOS', topics:'Acceso IOS, navegación, comandos, IP, conectividad, ipconfig', items:[
+      {n:'Módulo 2 Netacad — Switch básico, Cisco IOS, ipconfig.exe', type:'practica'},
+    ]},
+    { w:3, title:'Semana 3 — Protocolos y modelos', topics:'Reglas, protocolos, OSI, TCP/IP, encapsulación, ARP', items:[
+      {n:'Módulo 3 Netacad — Protocolos y modelos (ipconfig + arp)', type:'practica'},
+    ]},
+    { w:4, title:'Semana 4 — Capa física y números', topics:'Cobre, UTP, fibra óptica, inalámbrico, binario, hexadecimal', items:[
+      {n:'Módulo 4 — Capa física, Packet Tracer y visor de tramas', type:'practica'},
+      {n:'Módulo 5 — Sistemas de números (binario y hexadecimal)', type:'practica'},
+    ]},
+    { w:5, title:'Semana 5 — IPv4 e IPv6', topics:'Estructura IPv4, unicast/broadcast/multicast, VLSM, IPv6, GUA, LLA', items:[
+      {n:'Módulo 11 — Direccionamiento IPv4, subnetting, VLSM', type:'practica'},
+      {n:'Módulo 12 — Direccionamiento IPv6, GUA y LLA', type:'practica'},
+    ]},
+    { w:6, title:'Semana 6 — Enlace de datos + Ethernet', topics:'Capa de enlace, topologías, tramas Ethernet, tabla MAC', items:[
+      {n:'Módulo 6 — Capa de enlace de datos', type:'practica'},
+      {n:'Módulo 7 — Conmutación Ethernet, Packet Tracer', type:'practica'},
+      {n:'Entrega Primer Avance del Proyecto', type:'proyecto'},
+    ]},
+    { w:7, title:'Semana 7 — CASO DE ESTUDIO #1', topics:'Evaluación grupal integradora de semanas 1–6', items:[
+      {n:'Caso de Estudio Práctico #1 (grupal)', type:'caso', pct:'15%'},
+    ]},
+    { w:8, title:'Semana 8 — Capa de red + ARP', topics:'IPv4, IPv6, enrutamiento de host, ARP, descubrimiento IPv6', items:[
+      {n:'Módulo 8 — Capa de red y enrutamiento, Packet Tracer', type:'practica'},
+      {n:'Módulo 9 — Resolución de direcciones (ARP)', type:'practica'},
+    ]},
+    { w:9, title:'Semana 9 — Prácticas subneteo', topics:'Direccionamiento y subneteo IPv4/IPv6, seguridad e interfaces', items:[
+      {n:'Prácticas de subneteo IPv4/IPv6 en Packet Tracer', type:'practica'},
+    ]},
+    { w:10, title:'Semana 10 — Router + ICMP', topics:'Config inicial router, interfaces, puerta de enlace, ping, traceroute', items:[
+      {n:'Módulo 10 — Configuración básica del router', type:'practica'},
+      {n:'Módulo 13 — ICMP, ping y traceroute con Packet Tracer', type:'practica'},
+    ]},
+    { w:11, title:'Semana 11 — Transporte + Aplicación', topics:'TCP, UDP, puertos, HTTP, DNS, DHCP, FTP, servicios', items:[
+      {n:'Módulo 14 — Capa de transporte (TCP/UDP)', type:'practica'},
+      {n:'Módulo 15 — Capa de aplicación y protocolos web', type:'practica'},
+    ]},
+    { w:12, title:'Semana 12 — Seguridad de red', topics:'Amenazas, ataques, mitigaciones, seguridad del dispositivo', items:[
+      {n:'Módulo 16 — Fundamentos de seguridad de red', type:'practica'},
+      {n:'Entrega Segundo Avance del Proyecto', type:'proyecto'},
+    ]},
+    { w:13, title:'Semana 13 — CASO #2 Troubleshooting', topics:'Corrección práctica de propuesta de red del caso #1', items:[
+      {n:'Caso de Estudio #2 — Troubleshooting de la red (grupal)', type:'caso', pct:'15%'},
+    ]},
+    { w:14, title:'Semana 14 — Exposición del proyecto', topics:'Presentación ante la clase + certificado Netacad', items:[
+      {n:'Certificado Netacad (módulos + prueba habilidades + final)', type:'entrega', pct:'10%'},
+      {n:'Exposición Proyecto Final (sem 14)', type:'proyecto', pct:'5%'},
+    ]},
+    { w:15, title:'Semana 15 — Exposición + entrega final', topics:'Cierre del proyecto con red 100% funcional en Packet Tracer', items:[
+      {n:'Exposición Proyecto Final (sem 15)', type:'proyecto', pct:'5%'},
+      {n:'Entrega final del Proyecto — segunda entrega (documento + red)', type:'proyecto', pct:'35%'},
+    ]},
+  ],
+};
+
+const TAG_MAP = {
+  entrega:'Entrega', examen:'Examen', lab:'Lab', proyecto:'Proyecto',
+  practica:'Práctica', caso:'Caso', certif:'Certificado'
+};
+const TAG_CLASS = {
+  entrega:'tag-entrega', examen:'tag-examen', lab:'tag-lab',
+  proyecto:'tag-proyecto', practica:'tag-practica', caso:'tag-caso', certif:'tag-entrega'
+};
+
+// ── SYNC STATUS ──────────────────────────────────────────
+function setSyncStatus(status) {
+  const dot  = document.getElementById('sync-dot');
+  const text = document.getElementById('sync-text');
+  if (!dot || !text) return;
+
+  dot.className = 'sync-dot ' + status;
+  const labels = {
+    idle:    'Sincronizado',
+    syncing: 'Sincronizando…',
+    error:   'Error de sync',
+    nokey:   'Sin usuario configurado',
+  };
+  text.textContent = labels[status] || 'Sincronizado';
+}
+
+// ── CLOUD LOAD ───────────────────────────────────────────
+async function loadFromCloud() {
+  if (!USER_KEY) { setSyncStatus('nokey'); return; }
+
+  showLoading(true);
+  setSyncStatus('syncing');
+
+  try {
+    const { data, error } = await _db
+      .from('progress')
+      .select('state')
+      .eq('user_key', USER_KEY)
+      .maybeSingle();  // null si no existe la fila, sin lanzar error
+
+    if (error) throw error;
+
+    state = (data && data.state) ? data.state : {};
+    setSyncStatus('idle');
+  } catch (err) {
+    console.error('[Supabase] loadFromCloud:', err.message);
+    setSyncStatus('error');
+    showToast('Error al cargar desde la nube. Revisá tu conexión.');
+  } finally {
+    showLoading(false);
+    rebuildAllWeeks();
+    setTimeout(() => refreshAll(), 100);
+  }
+}
+
+// ── CLOUD SAVE ───────────────────────────────────────────
+async function saveToCloud() {
+  if (!USER_KEY) return;
+
+  setSyncStatus('syncing');
+  try {
+    const { error } = await _db
+      .from('progress')
+      .upsert(
+        { user_key: USER_KEY, state, updated_at: new Date().toISOString() },
+        { onConflict: 'user_key' }
+      );
+
+    if (error) throw error;
+    setSyncStatus('idle');
+  } catch (err) {
+    console.error('[Supabase] saveToCloud:', err.message);
+    setSyncStatus('error');
+    showToast('Error al guardar en la nube. Intentando nuevamente…');
+    // Retry once after 5 seconds
+    setTimeout(saveToCloud, 5000);
+  }
+}
+
+// ── TOGGLE ───────────────────────────────────────────────
+function toggle(id) {
+  state[id] = !state[id];
+  refreshAll();
+
+  // Debounce: espera 700ms desde el último click antes de guardar.
+  // Evita un request por cada checkbox en clicks rápidos.
+  clearTimeout(_saveTimer);
+  _saveTimer = setTimeout(saveToCloud, 700);
+}
+
+function itemId(course, week, idx) {
+  return `${course}_w${week}_${idx}`;
+}
+
+// ── USER MODAL ───────────────────────────────────────────
+function openUserModal(isInitial = false) {
+  const modal   = document.getElementById('user-modal');
+  const input   = document.getElementById('user-key-input');
+  const cancel  = document.getElementById('modal-cancel-hint');
+  const errEl   = document.getElementById('modal-error');
+
+  input.value = USER_KEY;
+  input.classList.remove('invalid');
+  errEl.textContent = '';
+  cancel.style.display = isInitial ? 'none' : 'block';
+  modal.classList.add('open');
+  setTimeout(() => input.focus(), 100);
+}
+
+function closeUserModal() {
+  document.getElementById('user-modal').classList.remove('open');
+}
+
+function confirmUserKey() {
+  const input = document.getElementById('user-key-input');
+  const errEl = document.getElementById('modal-error');
+  const btn   = document.getElementById('modal-confirm-btn');
+
+  // Normalizar: minúsculas, espacios → guiones, solo alfanumérico y guiones
+  const raw = input.value.trim();
+  const key = raw.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-_]/g, '');
+
+  if (!key || key.length < 3) {
+    input.classList.add('invalid');
+    errEl.textContent = 'La clave debe tener al menos 3 caracteres.';
+    input.focus();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Cargando…';
+
+  USER_KEY = key;
+  localStorage.setItem('fidelitas_user_key', USER_KEY);
+  updateUserKeyDisplay();
+  closeUserModal();
+
+  btn.disabled = false;
+  btn.textContent = 'Guardar y sincronizar';
+
+  // Cargar el progreso de la nueva clave
+  state = {};
+  loadFromCloud();
+}
+
+function updateUserKeyDisplay() {
+  const el = document.getElementById('user-key-display');
+  if (el) el.textContent = USER_KEY || '–';
+}
+
+// ── LOADING OVERLAY ──────────────────────────────────────
+function showLoading(visible) {
+  const el = document.getElementById('loading-overlay');
+  if (el) el.classList.toggle('open', visible);
+}
+
+// ── STATS ────────────────────────────────────────────────
+function getStats(course) {
+  let total = 0, done = 0;
+  DATA[course].forEach(w => {
+    w.items.forEach((_, idx) => {
+      total++;
+      if (state[itemId(course, w.w, idx)]) done++;
+    });
+  });
+  return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
+}
+
+// ── BUILD WEEKS ──────────────────────────────────────────
+function buildWeeks(course, containerId) {
+  const el  = document.getElementById(containerId);
+  const col = COURSES[course].color;
+  let html  = '';
+
+  DATA[course].forEach(wData => {
+    const tags = [...new Set(wData.items.map(i => i.type))];
+
+    html += `<div class="week-card">
+      <div class="week-head" onclick="toggleWeek(this)">
+        <div class="week-num" style="background:${col}">${wData.w}</div>
+        <div class="week-title">
+          <strong>${wData.title}</strong>
+          <span>${wData.topics}</span>
+        </div>
+        <div class="week-tags">
+          ${tags.map(t => `<span class="tag ${TAG_CLASS[t]||'tag-practica'}">${TAG_MAP[t]||t}</span>`).join('')}
+        </div>
+        <div class="week-chevron">&#8964;</div>
+      </div>
+      <div class="week-body">
+        <ul class="delivery-list">
+          ${wData.items.map((item, idx) => {
+            const id   = itemId(course, wData.w, idx);
+            const done = !!state[id];
+            return `<li class="delivery-item ${done ? 'checked' : ''}" onclick="toggle('${id}')">
+              <div class="delivery-cb"><span class="check-icon">&#10003;</span></div>
+              <div class="delivery-text">
+                <div class="delivery-name">${item.n}</div>
+                <div class="delivery-meta">
+                  <span class="tag ${TAG_CLASS[item.type]||'tag-practica'}">${TAG_MAP[item.type]||item.type}</span>
+                  ${item.pct ? `<span class="delivery-pct">${item.pct}</span>` : ''}
+                </div>
+              </div>
+            </li>`;
+          }).join('')}
+        </ul>
+      </div>
+    </div>`;
+  });
+
+  el.innerHTML = html;
+}
+
+function rebuildAllWeeks() {
+  buildWeeks('java', 'weeks-java');
+  buildWeeks('so',   'weeks-so');
+  buildWeeks('py',   'weeks-py');
+  buildWeeks('net',  'weeks-net');
+}
+
+function openFirstWeeks() {
+  ['weeks-java','weeks-so','weeks-py','weeks-net'].forEach(id => {
+    const first = document.querySelector(`#${id} .week-head`);
+    if (first) toggleWeek(first);
+  });
+}
+
+// ── TOGGLE WEEK ACCORDION ────────────────────────────────
+function toggleWeek(headEl) {
+  const body = headEl.nextElementSibling;
+  const chev = headEl.querySelector('.week-chevron');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  headEl.classList.toggle('expanded', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+
+// ── REFRESH ALL UI ───────────────────────────────────────
+function refreshAll() {
+  let globalTotal = 0, globalDone = 0;
+
+  ['java','so','py','net'].forEach(c => {
+    const s = getStats(c);
+    globalTotal += s.total;
+    globalDone  += s.done;
+
+    const fillEl = document.getElementById('fill-' + c);
+    const pctEl  = document.getElementById('pct-'  + c);
+    if (fillEl) fillEl.style.width  = s.pct + '%';
+    if (pctEl)  pctEl.textContent   = s.pct + '%';
+
+    // Actualizar clases checked sin re-renderizar el DOM completo
+    const container = document.getElementById('weeks-' + c);
+    if (!container || !container.children.length) return;
+
+    container.querySelectorAll('.delivery-item').forEach(el => {
+      const weekCard  = el.closest('.week-card');
+      const weekCards = Array.from(container.querySelectorAll('.week-card'));
+      const wIdx      = weekCards.indexOf(weekCard);
+      const itemIdx   = Array.from(el.parentElement.children).indexOf(el);
+      const week      = DATA[c][wIdx];
+      if (!week) return;
+      const id   = itemId(c, week.w, itemIdx);
+      const done = !!state[id];
+      el.classList.toggle('checked', done);
+    });
+  });
+
+  const pct = Math.round(globalDone / globalTotal * 100 || 0);
+  document.getElementById('global-total').textContent = globalTotal;
+  document.getElementById('global-done').textContent  = globalDone;
+  document.getElementById('global-pct').textContent   = pct;
+  document.getElementById('global-bar').style.width   = pct + '%';
+  document.getElementById('hero-total').textContent   = globalTotal;
+  document.getElementById('hero-done').textContent    = globalDone;
+}
+
+// ── SWITCH TAB ───────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('section-' + tab).classList.add('active');
+  refreshAll();
+}
+
+// ── EXPORT ───────────────────────────────────────────────
+function exportBackup() {
+  const data  = { version: 2, user_key: USER_KEY, date: new Date().toISOString(), state };
+  const blob  = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url   = URL.createObjectURL(blob);
+  const a     = document.createElement('a');
+  const d     = new Date();
+  const fname = `fidelitas_backup_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  a.href = url; a.download = fname; a.click();
+  URL.revokeObjectURL(url);
+  showToast('Respaldo exportado correctamente');
+}
+
+// ── IMPORT ───────────────────────────────────────────────
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.state || typeof data.state !== 'object') {
+        showToast('Archivo no válido: falta el campo state');
+        return;
+      }
+      state = data.state;
+      rebuildAllWeeks();
+      refreshAll();
+
+      // Sobrescribir en la nube con los datos importados
+      await saveToCloud();
+      showToast('Progreso importado y guardado en la nube');
+    } catch (err) {
+      console.error('[import]', err);
+      showToast('Error al leer el archivo de respaldo');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// ── TOAST ────────────────────────────────────────────────
+function showToast(msg) {
+  let t = document.getElementById('backup-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'backup-toast';
+    t.className = 'backup-toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── INIT ─────────────────────────────────────────────────
+(async function init() {
+  updateUserKeyDisplay();
+  rebuildAllWeeks();
+  openFirstWeeks();
+  setTimeout(() => refreshAll(), 100);
+
+  if (!USER_KEY) {
+    // Primera vez: mostrar modal obligatorio (sin opción de cancelar)
+    openUserModal(true);
+  } else {
+    await loadFromCloud();
+  }
+})();
+</script>
+</body>
+</html>
